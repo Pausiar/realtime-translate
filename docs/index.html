@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Realtime Translate traduce polaco a español con micrófono, ML Kit y lectura en voz alta." />
+    <title>Realtime Translate · Polaco → Español</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Realtime Translate inicio">
+        <span class="brand-mark">RT</span>
+        <span>Realtime Translate</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#features">Funciones</a>
+        <a href="#how">Cómo funciona</a>
+        <a href="#install">Instalar</a>
+        <a href="#privacy">Privacidad</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Traductor polaco → español en tiempo real</p>
+          <h1>Escucha polaco, traduce al español y oye la respuesta al instante.</h1>
+          <p class="hero-text">
+            Realtime Translate usa el micrófono de Android, Google ML Kit Translation y TextToSpeech
+            para convertir frases en polaco en traducciones habladas en español con una interfaz simple.
+          </p>
+          <div class="cta-row">
+            <a class="button primary" href="./downloads/realtime-translate.apk" download data-download-apk>
+              Descargar APK
+            </a>
+            <a class="button secondary" href="https://github.com/Pausiar/realtime-translate" rel="noreferrer" target="_blank">
+              Ver código en GitHub
+            </a>
+          </div>
+          <p class="download-note">
+            APK pendiente: coloca el archivo real en <code>docs/downloads/realtime-translate.apk</code>
+            para activar la descarga pública.
+          </p>
+        </div>
+
+        <div class="phone-wrap" aria-label="Mockup de la app">
+          <div class="phone">
+            <div class="phone-speaker"></div>
+            <div class="app-card live">
+              <span class="pulse"></span>
+              <strong>Escuchando polaco...</strong>
+            </div>
+            <div class="translation-panel">
+              <p class="label">Original</p>
+              <p>Cześć, jak się masz?</p>
+              <p class="label">Traducción</p>
+              <h3>Hola, ¿cómo estás?</h3>
+            </div>
+            <div class="audio-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="phone-fab">🎙️</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Funciones reales</p>
+          <h2>Hecha para conversaciones rápidas.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span>🇵🇱→🇪🇸</span><h3>Polaco a español</h3><p>Reconoce frases en polaco y las traduce a español.</p></article>
+          <article class="feature-card"><span>🎙️</span><h3>Micrófono en vivo</h3><p>Usa SpeechRecognizer con resultados parciales cuando el dispositivo los ofrece.</p></article>
+          <article class="feature-card"><span>🔊</span><h3>Voz en español</h3><p>Lee la traducción con TextToSpeech, control de velocidad y botón para repetir.</p></article>
+          <article class="feature-card"><span>🧠</span><h3>Modelo offline</h3><p>ML Kit descarga el modelo la primera vez y después permite traducir sin depender de una API de pago.</p></article>
+          <article class="feature-card"><span>🕘</span><h3>Historial</h3><p>Guarda las últimas traducciones de la sesión para revisarlas rápidamente.</p></article>
+          <article class="feature-card"><span>✨</span><h3>Interfaz simple</h3><p>Estados claros: modelo, escucha, traducción, voz y errores entendibles.</p></article>
+        </div>
+      </section>
+
+      <section id="how" class="section split">
+        <div>
+          <p class="eyebrow">Cómo funciona</p>
+          <h2>Cinco pasos para traducir.</h2>
+        </div>
+        <ol class="steps">
+          <li><span>1</span>Abre la app.</li>
+          <li><span>2</span>Descarga el modelo de traducción la primera vez.</li>
+          <li><span>3</span>Pulsa escuchar.</li>
+          <li><span>4</span>Habla en polaco.</li>
+          <li><span>5</span>Escucha la traducción en español.</li>
+        </ol>
+      </section>
+
+      <section id="install" class="section install-card">
+        <div>
+          <p class="eyebrow">Instalación Android</p>
+          <h2>Descarga e instala la APK.</h2>
+        </div>
+        <div class="install-grid">
+          <p><strong>1.</strong> Descarga la APK desde el botón principal.</p>
+          <p><strong>2.</strong> Abre el archivo en Android.</p>
+          <p><strong>3.</strong> Permite instalar desde fuentes desconocidas si Android lo pide.</p>
+          <p><strong>4.</strong> Abre la app y concede permiso de micrófono.</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="section privacy">
+        <p class="eyebrow">Privacidad</p>
+        <h2>Uso claro de permisos.</h2>
+        <p>
+          La app usa el micrófono para escuchar audio y transcribirlo. Internet puede ser necesario para
+          descargar el modelo inicial de Google ML Kit. La traducción se realiza con ML Kit una vez que el
+          modelo está disponible; el reconocimiento de voz depende del servicio SpeechRecognizer disponible
+          en el dispositivo Android.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Realtime Translate · proyecto personal/open-source</span>
+      <a href="https://github.com/Pausiar/realtime-translate" rel="noreferrer" target="_blank">Repositorio</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
