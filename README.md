@@ -1,51 +1,106 @@
-# Traductor Polaco → Español en Tiempo Real
+# Realtime Translate · Polaco → Español
 
-App Android nativa (Kotlin + Jetpack Compose) que traduce del polaco al español en tiempo real usando el micrófono.
+App Android nativa (Kotlin + Jetpack Compose) para escuchar polaco con el micrófono, transcribirlo, traducirlo al español y reproducir la traducción en voz alta.
 
-## Características
+## Funciones implementadas
 
-- **Reconocimiento de voz en tiempo real** del polaco (usando Android SpeechRecognizer)
-- **Traducción offline** con Google ML Kit (descarga el modelo una vez, luego funciona sin internet)
-- **Texto a voz** en español (lee las traducciones en voz alta)
-- **Historial** de traducciones en la sesión
-- **Traducción parcial** mientras hablan (ves la traducción mientras la persona sigue hablando)
+- Reconocimiento de voz en polaco con `SpeechRecognizer` y resultados parciales cuando Android los entrega.
+- Traducción polaco → español con Google ML Kit Translation.
+- Descarga automática del modelo de traducción la primera vez que se abre la app.
+- Lectura en voz alta en español con `TextToSpeech`, preferentemente `es-ES` y fallback a español genérico.
+- Control para activar/desactivar lectura automática.
+- Control de velocidad de voz.
+- Botones para repetir la última traducción o detener la lectura.
+- Debounce para traducciones parciales y protección contra frases repetidas.
+- Reinicio automático moderado del reconocimiento mientras el modo escucha sigue activo.
+- Estados visibles para modelo, escucha, traducción, reproducción de voz, permisos y errores.
+- Historial simple de traducciones de la sesión.
+- Landing estática para GitHub Pages en `docs/`.
 
 ## Requisitos
 
-- Android Studio (Hedgehog o superior)
-- Android SDK 34
-- Dispositivo Android con API 26+ (Android 8.0+)
+- Android Studio Hedgehog o superior.
+- Android SDK 34.
+- Dispositivo Android API 26+.
+- Un servicio de reconocimiento de voz disponible en el dispositivo Android.
 
-## Cómo compilar
+## Compilar la app
 
-1. **Abre el proyecto en Android Studio**:
-   - File → Open → selecciona la carpeta `realtime-translate`
+```bash
+./gradlew clean build
+```
 
-2. **Espera a que Gradle sincronice** las dependencias
+Para generar una APK debug:
 
-3. **Conecta tu dispositivo Android** o usa un emulador
+```bash
+./gradlew assembleDebug
+```
 
-4. **Ejecuta la app** con el botón ▶️ (Run)
+La APK debug queda normalmente en:
 
-## Cómo usar
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-1. Al abrir la app, se descargará automáticamente el modelo de traducción polaco-español (~30MB, solo la primera vez, necesita internet)
-2. Cuando el modelo esté listo, el botón del micrófono se activará
-3. Pulsa el botón del micrófono 🎤 para empezar a escuchar
-4. Cuando alguien hable en polaco, verás:
-   - El texto original en polaco
-   - La traducción al español debajo
-   - La app leerá la traducción en voz alta
-5. Pulsa de nuevo el botón para detener
+## Publicar una APK en la landing
 
-## Permisos necesarios
+La landing enlaza a esta ruta relativa:
 
-- **Micrófono** (`RECORD_AUDIO`): para escuchar el polaco
-- **Internet**: solo para descargar el modelo de traducción la primera vez
+```text
+docs/downloads/realtime-translate.apk
+```
+
+Si quieres que el botón **Descargar APK** descargue un archivo real:
+
+1. Genera una APK (`./gradlew assembleDebug` o tu build release firmado).
+2. Copia el archivo a `docs/downloads/realtime-translate.apk`.
+3. Haz commit y push a `main`.
+
+> Actualmente el repositorio mantiene `docs/downloads/.gitkeep` como placeholder. No se incluye una APK real en Git.
+
+## Desplegar GitHub Pages
+
+El workflow `.github/workflows/pages.yml` publica la carpeta `docs` cuando se hace push a `main`.
+
+URL esperada del sitio:
+
+```text
+https://pausiar.github.io/realtime-translate/
+```
+
+También puedes previsualizar la web estática localmente con:
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Luego abre `http://localhost:8000`.
+
+## Cómo usar la app
+
+1. Abre la app.
+2. Espera a que se descargue el modelo de traducción polaco-español la primera vez.
+3. Concede el permiso de micrófono.
+4. Pulsa el botón del micrófono para empezar a escuchar.
+5. Habla en polaco.
+6. Revisa la transcripción y la traducción en pantalla.
+7. Si la lectura automática está activada, la app reproducirá la traducción en español.
+8. Pulsa de nuevo el micrófono para detener la escucha.
+
+## Permisos
+
+- `RECORD_AUDIO`: necesario para escuchar y transcribir voz desde el micrófono.
+- `INTERNET`: necesario para descargar el modelo inicial de Google ML Kit y puede ser usado por el servicio de reconocimiento de voz del dispositivo.
+
+## Privacidad
+
+La app usa el micrófono para capturar audio mientras el usuario activa la escucha. La traducción usa Google ML Kit Translation y el modelo se descarga con internet la primera vez. Una vez disponible el modelo, ML Kit puede traducir localmente. El reconocimiento de voz depende de `SpeechRecognizer` y del proveedor configurado en el dispositivo Android, por lo que su comportamiento de red puede variar según el sistema/servicio instalado.
 
 ## Tecnologías
 
-- Kotlin + Jetpack Compose (UI)
-- Google ML Kit Translation (traducción offline)
-- Android SpeechRecognizer (reconocimiento de voz)
-- Android TextToSpeech (lectura en voz alta)
+- Kotlin.
+- Jetpack Compose + Material 3.
+- Android SpeechRecognizer.
+- Google ML Kit Translation.
+- Android TextToSpeech.
+- GitHub Pages con sitio estático en `docs/`.

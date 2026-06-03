@@ -24,14 +24,11 @@ class MainActivity : ComponentActivity() {
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        if (!isGranted) {
-            // Permission denied - the button won't work without it
-        }
+        viewModel.onMicrophonePermissionChanged(isGranted)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         requestMicrophonePermission()
 
         setContent {
@@ -44,7 +41,11 @@ class MainActivity : ComponentActivity() {
 
                     TranslatorScreen(
                         uiState = uiState,
-                        onToggleListening = { viewModel.toggleListening() }
+                        onToggleListening = { viewModel.toggleListening() },
+                        onAutoSpeakChanged = { viewModel.setAutoSpeakEnabled(it) },
+                        onSpeechRateChanged = { viewModel.setSpeechRate(it) },
+                        onRepeatLastTranslation = { viewModel.repeatLastTranslation() },
+                        onStopSpeaking = { viewModel.stopSpeaking() }
                     )
                 }
             }
@@ -52,15 +53,15 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestMicrophonePermission() {
-        when {
-            ContextCompat.checkSelfPermission(
-                this, Manifest.permission.RECORD_AUDIO
-            ) == PackageManager.PERMISSION_GRANTED -> {
-                // Already granted
-            }
-            else -> {
-                requestPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-            }
+        val isGranted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (isGranted) {
+            viewModel.onMicrophonePermissionChanged(true)
+        } else {
+            requestPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
 }
