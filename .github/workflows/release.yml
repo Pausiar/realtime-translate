@@ -76,9 +76,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/dist"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/dist/realtime-translate-$TAG.apk"
-          sha256sum "$RUNNER_TEMP/dist/realtime-translate-$TAG.apk" > "$RUNNER_TEMP/dist/realtime-translate-$TAG.apk.sha256"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/dist/realtime-translate-latest.apk"
-          sha256sum "$RUNNER_TEMP/dist/realtime-translate-latest.apk" > "$RUNNER_TEMP/dist/realtime-translate-latest.apk.sha256"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum "realtime-translate-$TAG.apk" > "realtime-translate-$TAG.apk.sha256"
+          sha256sum "realtime-translate-latest.apk" > "realtime-translate-latest.apk.sha256"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
