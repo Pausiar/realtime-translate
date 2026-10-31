@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4ecd8">
+  <title>Política de privacidad, Realtime Translate</title>
+  <meta name="description" content="Qué ocurre con el audio, el texto, el historial y los ajustes de Realtime Translate. Sin cuentas, sin servidores propios y sin cookies en la web.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/vollkorn-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-head">
+    <div class="container site-head__inner">
+      <a class="wordmark" href="./" aria-label="Realtime Translate, inicio">Realtime Translate</a>
+      <nav aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a class="nav-cta" href="./#descargar">Descargar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container legal">
+      <a class="legal__back" href="./">Volver al inicio</a>
+      <h1>Política de privacidad</h1>
+      <p class="legal__meta">Última actualización: 31 de octubre de 2026. Versión 1.0.</p>
+      <p class="lead">Realtime Translate no tiene cuentas, anuncios ni servidores propios. Esta página explica qué ocurre con el audio, el texto y los ajustes, y qué puedes hacer al respecto.</p>
+
+      <h2>Resumen</h2>
+      <ul>
+        <li>El micrófono solo se usa mientras la escucha está activa.</li>
+        <li>El reconocimiento del habla lo presta el servicio de voz de Android, normalmente el de Google. La app no guarda el audio.</li>
+        <li>La traducción se hace en el teléfono con ML Kit después de descargar el modelo.</li>
+        <li>El historial vive en memoria y desaparece al cerrar la app o pulsar Borrar.</li>
+        <li>Esta web no usa cookies, analítica ni formularios.</li>
+      </ul>
+
+      <h2>Quién responde del tratamiento</h2>
+      <p>El responsable del proyecto es <strong>Pau</strong>, que publica con el nombre <strong>Pausiar</strong>. Es un proyecto personal de código abierto, sin actividad comercial ni ánimo de lucro. El canal de contacto es la página de <a href="https://github.com/Pausiar/realtime-translate/issues">Issues del repositorio</a>.</p>
+      <p>La app no se conecta a servidores de Pau: no hay backend, base de datos ni cuentas de usuario. Por eso no hay datos almacenados en un servidor que Pau pueda consultar. Los servicios de Google y GitHub que intervienen tienen sus propias políticas y pueden tratar datos por su cuenta.</p>
+
+      <h2>Qué datos usa la app</h2>
+
+      <h3>Audio del micrófono</h3>
+      <p>Cuando activas la escucha, la app pide al servicio de reconocimiento de voz del sistema que escuche en polaco. Ese servicio lo proporciona Android y, en la mayoría de los teléfonos, es el servicio de voz de Google. El audio se envía a ese proveedor para obtener la transcripción; la app no lo graba, no lo guarda y no lo envía a ningún otro sitio.</p>
+      <p>Si el servicio de voz está configurado para funcionar sin conexión, el audio puede procesarse en el teléfono. Si no, el reconocimiento necesita internet. El proveedor del servicio decide cómo trata el audio según su propia política.</p>
+
+      <h3>Texto y traducción</h3>
+      <p>La transcripción se muestra en pantalla y se envía al traductor de ML Kit. El modelo polaco → español se descarga la primera vez y, a partir de ahí, la traducción se ejecuta en el dispositivo. La app no envía el texto a servidores de Pau porque no existen. Google puede recibir datos técnicos del SDK de ML Kit para entregar el modelo y medir su funcionamiento; consulta la <a href="https://policies.google.com/privacy">política de privacidad de Google</a> y los <a href="https://developers.google.com/ml-kit/terms">términos de ML Kit</a>.</p>
+
+      <h3>Historial</h3>
+      <p>Las últimas 40 traducciones se guardan solo en la memoria de la app para poder repetirlas durante la sesión. No hay base de datos ni archivo persistente. Al cerrar la app, al pulsar Borrar o al desinstalarla, el historial desaparece.</p>
+
+      <h3>Ajustes</h3>
+      <p>Se guardan tres valores en el almacenamiento local del teléfono: si la lectura automática está activa, la velocidad de la voz y si ya se pidió el permiso de micrófono. Sirven para recordar tus preferencias entre aperturas. La copia de seguridad de Android está desactivada, así que estos valores no se suben a la nube. Se borran al desinstalar la app o limpiar sus datos.</p>
+
+      <h3>Lectura en voz alta</h3>
+      <p>Para leer la traducción, el texto se entrega al motor de texto a voz del sistema, que suele ser el de Google. Según la voz instalada, la lectura puede usar el teléfono o una voz en red. La app no guarda el audio ni el texto fuera del teléfono; el motor de voz aplica su propia política.</p>
+
+      <h3>Permisos</h3>
+      <ul>
+        <li><strong>Micrófono:</strong> necesario para escuchar. Se pide la primera vez y puedes revocarlo en los ajustes de Android.</li>
+        <li><strong>Internet:</strong> necesario para el reconocimiento de voz en red y para descargar el modelo de traducción la primera vez.</li>
+        <li><strong>Estado de la red:</strong> permiso técnico que añade Google Play services para comprobar la conexión. No da acceso a tu navegación ni a tus datos.</li>
+      </ul>
+      <p>La app no pide acceso a contactos, ubicación, cámara, archivos ni notificaciones.</p>
+
+      <h2>Base jurídica</h2>
+      <p>El uso del micrófono y el envío del audio al servicio de reconocimiento se basan en tu consentimiento (artículo 6.1.a del RGPD), que otorgas al conceder el permiso y al activar la escucha. Puedes retirarlo en cualquier momento revocando el permiso, aunque el audio ya enviado al proveedor no se puede recuperar.</p>
+      <p>El mantenimiento de la seguridad y el funcionamiento básico de la app se apoyan en el interés legítimo (artículo 6.1.f). No se tratan categorías especiales de datos, no se elaboran perfiles y no se toman decisiones automatizadas con efectos jurídicos.</p>
+
+      <h2>Cuánto tiempo se conserva</h2>
+      <ul>
+        <li><strong>Audio:</strong> no se conserva en el teléfono. El proveedor de reconocimiento lo trata según su política.</li>
+        <li><strong>Historial:</strong> solo durante la sesión, en memoria.</li>
+        <li><strong>Ajustes:</strong> hasta que borres los datos de la app o la desinstales.</li>
+        <li><strong>Web:</strong> esta web no almacena datos personales. GitHub Pages puede conservar registros técnicos de seguridad según su propia política.</li>
+      </ul>
+
+      <h2>Con quién se comparte</h2>
+      <ul>
+        <li><strong>Google</strong> (reconocimiento de voz, ML Kit y, si corresponde, motor de texto a voz): procesa el audio o el texto para prestar esos servicios.</li>
+        <li><strong>GitHub</strong> (GitHub Pages y GitHub Releases): aloja esta web y las descargas. Recibe la dirección IP y datos técnicos de la conexión.</li>
+      </ul>
+      <p>No se venden datos, no se ceden a anunciantes y no se usan para publicidad. Tampoco hay integraciones de redes sociales ni píxeles de seguimiento.</p>
+
+      <h2>Transferencias internacionales</h2>
+      <p>Google y GitHub son empresas con sede en Estados Unidos y pueden tratar datos fuera del Espacio Económico Europeo. Cada proveedor publica los mecanismos que aplica, como las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU. Puedes consultarlo en sus políticas enlazadas más arriba y en la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-privacy-statement">declaración de privacidad de GitHub</a>.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar el consentimiento. Como la app no tiene servidor, la mayor parte de los datos se borra desde el propio teléfono: desinstala la app o limpia sus datos en Android para eliminar ajustes e historial.</p>
+      <p>Para cualquier solicitud relacionada con el proyecto, abre un issue en <a href="https://github.com/Pausiar/realtime-translate/issues">GitHub</a> indicando «Privacidad». No hay delegado de protección de datos porque no es obligatorio para este proyecto. Si crees que no se ha atendido tu solicitud, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a> o tu autoridad nacional.</p>
+
+      <h2>Menores</h2>
+      <p>La app no está dirigida a menores de 14 años y no crea cuentas ni perfiles. Si un menor la usa, debe hacerlo con la supervisión de quien tenga su patria potestad o tutela.</p>
+
+      <h2>Seguridad</h2>
+      <p>Las comunicaciones con Google y GitHub usan HTTPS. La app no incluye un servidor propio, no acepta conexiones entrantes y solo declara los permisos necesarios. El APK se distribuye firmado y con un SHA-256 publicado en cada versión. En <a href="seguridad.html">Seguridad</a> tienes los pasos para comprobar la firma y el archivo.</p>
+
+      <h2>Esta web</h2>
+      <p>La web es estática y se aloja en GitHub Pages. No usa cookies, analítica, fuentes externas ni formularios, y las tipografías se sirven desde el propio sitio. El script que muestra la última versión consulta la API pública de GitHub; no guarda nada en el navegador. GitHub puede registrar la IP y datos técnicos de la visita por motivos de seguridad. Tienes el detalle en la <a href="cookies.html">página de cookies</a>.</p>
+
+      <h2>Cambios</h2>
+      <p>Si cambia el tratamiento de datos, se actualizará esta página y su fecha. El historial de cambios del documento está en el <a href="https://github.com/Pausiar/realtime-translate/commits/main/docs/privacidad.html">historial de Git</a>.</p>
+
+      <h2>Contacto</h2>
+      <p>Para dudas sobre privacidad, abre un issue en el <a href="https://github.com/Pausiar/realtime-translate/issues">repositorio</a>. Para vulnerabilidades, usa el aviso privado descrito en <a href="seguridad.html">Seguridad</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="site-foot__top">
+        <a class="wordmark site-foot__mark" href="./" aria-label="Realtime Translate, inicio">Realtime Translate</a>
+        <nav aria-label="Legal y proyecto">
+          <a href="privacidad.html" aria-current="page">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="aviso-legal.html">Aviso legal</a>
+          <a href="seguridad.html">Seguridad</a>
+          <a href="licencias.html">Licencias</a>
+          <a href="https://github.com/Pausiar/realtime-translate">GitHub</a>
+          <a href="https://github.com/Pausiar/realtime-translate/releases">Versiones</a>
+        </nav>
+      </div>
+      <div class="site-foot__fine">
+        <p>Proyecto personal de Pau, MIT.</p>
+        <p>Capturas: emulador Android 14, versión 1.1.0.</p>
+        <p>Tipografías: SIL Open Font License.</p>
+        <p>© 2026 Pau. Sin cookies ni analítica.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

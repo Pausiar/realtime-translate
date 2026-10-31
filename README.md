@@ -1,106 +1,99 @@
 # Realtime Translate · Polaco → Español
 
-App Android nativa (Kotlin + Jetpack Compose) para escuchar polaco con el micrófono, transcribirlo, traducirlo al español y reproducir la traducción en voz alta.
+App Android nativa (Kotlin + Jetpack Compose) para escuchar polaco con el micrófono, transcribirlo, traducirlo al español y leer la traducción en voz alta.
 
-## Funciones implementadas
+- Descarga: https://github.com/Pausiar/realtime-translate/releases/latest
+- Web: https://pausiar.github.io/realtime-translate/
+- Verificación de firma: https://pausiar.github.io/realtime-translate/seguridad.html
 
-- Reconocimiento de voz en polaco con `SpeechRecognizer` y resultados parciales cuando Android los entrega.
-- Traducción polaco → español con Google ML Kit Translation.
-- Descarga automática del modelo de traducción la primera vez que se abre la app.
-- Lectura en voz alta en español con `TextToSpeech`, preferentemente `es-ES` y fallback a español genérico.
-- Control para activar/desactivar lectura automática.
-- Control de velocidad de voz.
-- Botones para repetir la última traducción o detener la lectura.
-- Debounce para traducciones parciales y protección contra frases repetidas.
-- Reinicio automático moderado del reconocimiento mientras el modo escucha sigue activo.
-- Estados visibles para modelo, escucha, traducción, reproducción de voz, permisos y errores.
-- Historial simple de traducciones de la sesión.
-- Landing estática para GitHub Pages en `docs/`.
+## Cómo funciona
+
+1. `SpeechRecognizer` escucha en polaco con resultados parciales cuando Android los entrega.
+2. La transcripción se traduce con Google ML Kit. El modelo polaco → español se descarga la primera vez y después la traducción se ejecuta en el teléfono.
+3. `TextToSpeech` lee la traducción en español (`es-ES`).
+4. El historial de la sesión vive en memoria (máximo 40 entradas) y los ajustes se guardan en `SharedPreferences`.
+
+La app no tiene cuentas, backend ni analítica. El audio se envía al servicio de reconocimiento del sistema (normalmente Google) y no se guarda. Más detalle en la [política de privacidad](https://pausiar.github.io/realtime-translate/privacidad.html).
 
 ## Requisitos
 
 - Android Studio Hedgehog o superior.
-- Android SDK 34.
-- Dispositivo Android API 26+.
-- Un servicio de reconocimiento de voz disponible en el dispositivo Android.
+- Android SDK 34 y JDK 17.
+- Dispositivo o emulador Android 8.0 (API 26) o posterior.
+- Un servicio de reconocimiento de voz instalado en el dispositivo.
 
-## Compilar la app
+## Compilar
 
 ```bash
 ./gradlew clean build
-```
-
-Para generar una APK debug:
-
-```bash
 ./gradlew assembleDebug
 ```
 
-La APK debug queda normalmente en:
+La APK debug queda en `app/build/outputs/apk/debug/app-debug.apk`.
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+Para una release local hace falta un keystore. El proyecto lee primero `keystore.properties` y, si no existe, las variables de entorno:
 
-## Publicar una APK en la landing
-
-La landing enlaza a esta ruta relativa:
-
-```text
-docs/downloads/realtime-translate.apk
-```
-
-Si quieres que el botón **Descargar APK** descargue un archivo real:
-
-1. Genera una APK (`./gradlew assembleDebug` o tu build release firmado).
-2. Copia el archivo a `docs/downloads/realtime-translate.apk`.
-3. Haz commit y push a `main`.
-
-> Actualmente el repositorio mantiene `docs/downloads/.gitkeep` como placeholder. No se incluye una APK real en Git.
-
-## Desplegar GitHub Pages
-
-El workflow `.github/workflows/pages.yml` publica la carpeta `docs` cuando se hace push a `main`.
-
-URL esperada del sitio:
-
-```text
-https://pausiar.github.io/realtime-translate/
-```
-
-También puedes previsualizar la web estática localmente con:
+- `KEYSTORE_PATH`
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
 
 ```bash
-python3 -m http.server 8000 --directory docs
+./gradlew :app:assembleRelease
 ```
 
-Luego abre `http://localhost:8000`.
+Ni el keystore ni `keystore.properties` se incluyen en el repositorio. No los subas nunca.
 
-## Cómo usar la app
+## Publicar una versión
 
-1. Abre la app.
-2. Espera a que se descargue el modelo de traducción polaco-español la primera vez.
-3. Concede el permiso de micrófono.
-4. Pulsa el botón del micrófono para empezar a escuchar.
-5. Habla en polaco.
-6. Revisa la transcripción y la traducción en pantalla.
-7. Si la lectura automática está activada, la app reproducirá la traducción en español.
-8. Pulsa de nuevo el micrófono para detener la escucha.
+El workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) se ejecuta al empujar un tag `v*` o manualmente con `workflow_dispatch`.
 
-## Permisos
+1. Actualiza `versionCode` y `versionName` en `app/build.gradle.kts`.
+2. Crea y empuja un tag que coincida: por ejemplo, `versionName = "1.1.0"` → `v1.1.0`.
+3. El workflow compila con los secretos del repositorio, verifica la firma, calcula el SHA-256 y publica en GitHub Releases:
+   - `realtime-translate-v1.1.0.apk`
+   - `realtime-translate-v1.1.0.apk.sha256`
+   - `realtime-translate-latest.apk`
+   - `realtime-translate-latest.apk.sha256`
 
-- `RECORD_AUDIO`: necesario para escuchar y transcribir voz desde el micrófono.
-- `INTERNET`: necesario para descargar el modelo inicial de Google ML Kit y puede ser usado por el servicio de reconocimiento de voz del dispositivo.
+Secretos necesarios: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD`.
 
-## Privacidad
+La huella del certificado de firma está publicada en [Seguridad](https://pausiar.github.io/realtime-translate/seguridad.html). Play Protect puede avisar al instalar fuera de Play Store; el aviso no demuestra que el archivo esté dañado, pero conviene verificar siempre el hash y la firma.
 
-La app usa el micrófono para capturar audio mientras el usuario activa la escucha. La traducción usa Google ML Kit Translation y el modelo se descarga con internet la primera vez. Una vez disponible el modelo, ML Kit puede traducir localmente. El reconocimiento de voz depende de `SpeechRecognizer` y del proveedor configurado en el dispositivo Android, por lo que su comportamiento de red puede variar según el sistema/servicio instalado.
+## Web
 
-## Tecnologías
+La web estática vive en `docs/` y se publica con [`.github/workflows/pages.yml`](.github/workflows/pages.yml) en GitHub Pages.
 
-- Kotlin.
-- Jetpack Compose + Material 3.
-- Android SpeechRecognizer.
-- Google ML Kit Translation.
-- Android TextToSpeech.
-- GitHub Pages con sitio estático en `docs/`.
+- `docs/index.html`: landing.
+- `docs/privacidad.html`, `cookies.html`, `aviso-legal.html`, `seguridad.html`, `licencias.html`: páginas legales.
+- `docs/privacy.html`: redirección desde la URL antigua que usaban versiones anteriores de la app.
+- `docs/script.js`: consulta la API de GitHub para mostrar la última versión, el tamaño y el SHA-256. Si falla, se mantienen los enlaces estáticos.
+- `docs/assets/`: tipografías WOFF2 autoalojadas, capturas reales del emulador y favicon.
+
+Previsualizar en local:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Abre `http://localhost:8000`. La web no usa cookies, analítica ni formularios.
+
+## Estructura
+
+```text
+app/                     App Android (Kotlin + Compose)
+docs/                    Web estática de GitHub Pages
+.github/workflows/       Pages y release firmada
+licenses/                SIL Open Font License de las tipografías
+keystore.properties      Firma local (ignorado por Git)
+```
+
+## Licencia
+
+Código bajo licencia MIT. Las tipografías Vollkorn y Hanken Grotesk usan SIL Open Font License 1.1. Consulta [LICENSE](LICENSE), [licencias.html](docs/licencias.html) y los textos en [`licenses/`](licenses/).
+
+Android, Google y ML Kit son marcas de Google LLC. Este proyecto no está afiliado ni respaldado por Google.
+
+## Seguridad
+
+Para informar de una vulnerabilidad, usa el aviso privado del repositorio. No publiques detalles explotables en un issue. Consulta [SECURITY.md](SECURITY.md).

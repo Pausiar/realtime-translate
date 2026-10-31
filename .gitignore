@@ -9,3 +9,14 @@
 .cxx
 local.properties
 /app/build
+
+# Signing (never commit)
+keystore/
+keystore.properties
+*.jks
+*.p12
+
+# Local tooling and captures
+.tools/
+.captures/
+.hallmark/

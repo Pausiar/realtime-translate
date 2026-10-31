@@ -1,3 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Traductor PL→ES</string>
+    <string name="app_name">Realtime Translate</string>
+    <string name="app_tagline">Polaco a español</string>
+
+    <string name="action_settings">Ajustes</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_replay">Repetir</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_clear_history">Borrar</string>
+    <string name="action_grant_microphone">Permitir micrófono</string>
+    <string name="action_open_app_settings">Abrir ajustes</string>
+    <string name="action_open_voice_settings">Ajustes de voz</string>
+    <string name="action_dismiss">Descartar</string>
+
+    <string name="mic_start">Empezar a escuchar</string>
+    <string name="mic_stop">Detener la escucha</string>
+    <string name="mic_hint_idle">Pulsa y habla en polaco</string>
+    <string name="mic_hint_listening">Pulsa para parar</string>
+    <string name="mic_hint_speaking">Pulsa para detener la voz</string>
+
+    <string name="label_source">Polaco</string>
+    <string name="label_target">Español</string>
+
+    <string name="panel_idle_headline">Habla en polaco. La traducción aparece aquí.</string>
+    <string name="panel_idle_body">Una frase cada vez, con la voz natural. También puedes leer y copiar cada resultado.</string>
+    <string name="panel_source_empty">Aún no hay nada que traducir.</string>
+    <string name="panel_partial_placeholder">Escuchando…</string>
+    <string name="panel_translating">Traduciendo…</string>
+
+    <string name="history_title">Historial</string>
+    <string name="history_empty">Las traducciones de esta sesión aparecerán aquí. No se guardan en ningún servidor.</string>
+    <string name="history_cleared">Historial borrado</string>
+    <string name="history_replay_item">Repetir esta traducción</string>
+
+    <string name="copied_translation">Traducción copiada</string>
+    <string name="copied_original">Texto original copiado</string>
+    <string name="nothing_to_copy">No hay texto que copiar</string>
+    <string name="nothing_to_repeat">Todavía no hay una traducción que repetir.</string>
+
+    <string name="permission_title">El micrófono hace falta aquí</string>
+    <string name="permission_body">La app escucha polaco para traducirlo al español. El audio se procesa al momento y no se guarda.</string>
+    <string name="permission_denied_body">Puedes conceder el permiso de micrófono en los ajustes de Android y volver a esta pantalla.</string>
+
+    <string name="recognition_unavailable_title">No hay servicio de voz</string>
+    <string name="recognition_unavailable_body">Android no tiene instalado un reconocedor de voz. Instálalo en los ajustes de voz y vuelve a la app.</string>
+
+    <string name="model_preparing">Preparando el traductor</string>
+    <string name="model_preparing_note">La primera vez se descarga el modelo de polaco a español. Después la traducción funciona sin conexión.</string>
+    <string name="model_ready">Traductor listo</string>
+    <string name="model_failed_title">El traductor no está listo</string>
+    <string name="model_failed_body">Comprueba la conexión y vuelve a intentarlo. El modelo se descarga una sola vez.</string>
+
+    <string name="status_listening">Escuchando en polaco</string>
+    <string name="status_processing">Procesando la frase</string>
+    <string name="status_translating">Traduciendo</string>
+    <string name="status_speaking">Leyendo la traducción</string>
+    <string name="status_ready">Listo para escuchar</string>
+    <string name="status_model">Preparando el modelo</string>
+
+    <string name="error_generic">Algo ha fallado. Vuelve a intentarlo.</string>
+    <string name="error_network">Sin conexión. El reconocimiento de voz puede necesitar internet.</string>
+    <string name="error_no_polish_voice">El reconocimiento de voz en polaco no está disponible en este dispositivo.</string>
+    <string name="error_tts_unavailable">La voz en español no está disponible. Revísala en los ajustes de voz de Android.</string>
+    <string name="error_translation">No se pudo traducir la frase. Se ha guardado el texto original.</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_voice_title">Voz</string>
+    <string name="settings_auto_speak">Leer la traducción en voz alta</string>
+    <string name="settings_auto_speak_note">Se lee al terminar cada frase y se reanuda la escucha después.</string>
+    <string name="settings_speed">Velocidad de la voz</string>
+    <string name="settings_speed_value">%1$s×</string>
+    <string name="settings_slower">Más lenta</string>
+    <string name="settings_faster">Más rápida</string>
+    <string name="settings_languages_title">Idiomas</string>
+    <string name="settings_source">Origen</string>
+    <string name="settings_target">Destino</string>
+    <string name="settings_languages_note">De momento la app traduce solo polaco a español.</string>
+    <string name="settings_model_title">Modelo de traducción</string>
+    <string name="settings_model_ready">Descargado y listo</string>
+    <string name="settings_model_missing">Pendiente de descarga</string>
+    <string name="settings_privacy_title">Privacidad</string>
+    <string name="settings_privacy_body">El audio no se guarda en el dispositivo. El reconocimiento de voz lo procesa el servicio de Google y la traducción se hace en el propio teléfono. El historial vive solo en esta sesión.</string>
+    <string name="settings_privacy_link">Leer la política de privacidad</string>
+    <string name="settings_about_title">Acerca de</string>
+    <string name="settings_version">Versión %1$s</string>
+    <string name="settings_github">Ver el proyecto en GitHub</string>
+    <string name="settings_demo">Cargar una traducción de ejemplo</string>
+    <string name="settings_demo_note">Solo en compilaciones de depuración. Usa el modelo real.</string>
+    <string name="settings_demo_loaded">Ejemplo cargado</string>
+
+    <string name="voice_settings_missing">Sin voz en español</string>
 </resources>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4ecd8">
+  <title>Seguridad y verificación de firma, Realtime Translate</title>
+  <meta name="description" content="Comprueba el SHA-256, la firma del APK y la huella del certificado. Canal oficial de descarga, aviso de Play Protect y cómo informar de una vulnerabilidad.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/vollkorn-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-head">
+    <div class="container site-head__inner">
+      <a class="wordmark" href="./" aria-label="Realtime Translate, inicio">Realtime Translate</a>
+      <nav aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a class="nav-cta" href="./#descargar">Descargar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container legal">
+      <a class="legal__back" href="./">Volver al inicio</a>
+      <h1>Seguridad y verificación</h1>
+      <p class="legal__meta">Última actualización: 31 de octubre de 2026. Versión 1.0.</p>
+      <p class="lead">El APK se publica firmado en GitHub Releases. Aquí tienes la huella del certificado, el hash de cada versión y los comandos para comprobarlos antes de instalar.</p>
+
+      <h2>Canal oficial</h2>
+      <p>Descarga la app solo desde <a href="https://github.com/Pausiar/realtime-translate/releases/latest">GitHub Releases</a>. Cualquier copia alojada en otro sitio puede haber sido modificada y no está cubierta por este proyecto.</p>
+      <p>Cada versión publica un APK con nombre versionado, un archivo <code>.sha256</code> y una copia estable llamada <code>realtime-translate-latest.apk</code>. El enlace «Descargar APK» de esta web apunta a esa copia estable.</p>
+
+      <h2>Certificado de firma</h2>
+      <p>Estas son las huellas del certificado con el que se firman las versiones:</p>
+      <ul>
+        <li><strong>Titular:</strong> CN=Realtime Translate, O=Pausiar, C=ES</li>
+        <li><strong>Clave:</strong> RSA de 4096 bits</li>
+        <li><strong>SHA-256:</strong> <code>60:19:03:07:30:42:FA:7A:3E:CB:D2:D2:A7:DB:24:3D:87:93:05:97:20:9A:E5:49:08:C6:C6:35:FB:16:2D:E0</code></li>
+        <li><strong>SHA-1:</strong> <code>B6:3E:41:48:6B:42:30:7D:47:C7:6A:26:0A:92:2F:76:39:14:83:CB</code></li>
+      </ul>
+      <p>La huella identifica la clave, no el archivo. El SHA-256 del APK cambia en cada versión y se publica junto a la descarga.</p>
+
+      <h2>Comprobar el SHA-256 del APK</h2>
+      <p>Descarga el APK y el archivo <code>.sha256</code> de la misma versión. Calcula el hash del archivo y compáralo con el que aparece en el release o en esta web.</p>
+      <p><strong>Windows PowerShell:</strong></p>
+      <pre><code>Get-FileHash .\realtime-translate-latest.apk -Algorithm SHA256</code></pre>
+      <p><strong>Windows CMD:</strong></p>
+      <pre><code>certutil -hashfile realtime-translate-latest.apk SHA256</code></pre>
+      <p><strong>macOS:</strong></p>
+      <pre><code>shasum -a 256 realtime-translate-latest.apk</code></pre>
+      <p><strong>Linux o Termux:</strong></p>
+      <pre><code>sha256sum realtime-translate-latest.apk</code></pre>
+      <p>Si los hashes coinciden, el archivo es idéntico al que se publicó. Si no coinciden, no lo instales: vuelve a descargarlo desde el release oficial y, si sigue fallando, abre un issue.</p>
+
+      <h2>Comprobar la firma</h2>
+      <p>El hash demuestra que el archivo no cambió, pero no quién lo firmó. Para comprobar la firma necesitas <code>apksigner</code>, incluido en las Build Tools del SDK de Android:</p>
+      <pre><code>apksigner verify --print-certs realtime-translate-latest.apk</code></pre>
+      <p>La salida muestra el certificado del firmante. El valor «SHA-256 digest» debe ser:</p>
+      <pre><code>601903073042fa7a3ecbd2d2a7db243d87930597209ae54908c6c635fb162de0</code></pre>
+      <p>Si coincide, el APK está firmado con la clave de Realtime Translate. Si no coincide, no lo instales y cuéntalo en el <a href="https://github.com/Pausiar/realtime-translate/issues">repositorio</a>.</p>
+
+      <h2>El aviso de Play Protect</h2>
+      <p>Google Play Protect puede mostrar un aviso al instalar una app que no se distribuye por Play Store. Es una advertencia por el canal de distribución, no una prueba de que el archivo esté dañado. Una app maliciosa también puede pedir permiso para instalarse, así que el aviso no debe ignorarse a ciegas: comprueba el origen, el hash y la firma.</p>
+      <p>No desactives Play Protect para instalar la app. Si el sistema bloquea la instalación o algo no cuadra, detente y verifica los archivos.</p>
+      <p>Android puede pedir que permitas instalar apps desde el navegador que uses. Es un permiso del sistema; puedes retirarlo después en los ajustes de la app del navegador.</p>
+
+      <h2>Cómo se publica</h2>
+      <p>Las versiones se compilan con GitHub Actions a partir del código etiquetado. La clave de firma se guarda cifrada como secreto del repositorio y no se incluye en el código. El flujo verifica la firma, calcula el SHA-256 y publica el APK y el archivo de suma en GitHub Releases.</p>
+      <p>La clave privada se conserva fuera del repositorio. Si se perdiera o se comprometiera, habría que crear una identidad nueva y las actualizaciones no podrían instalarse encima de las anteriores; se avisaría en el repositorio.</p>
+
+      <h2>Informar de una vulnerabilidad</h2>
+      <p>No publiques detalles explotables en un issue abierto. Usa el aviso privado de vulnerabilidades del repositorio, en la pestaña <a href="https://github.com/Pausiar/realtime-translate/security/advisories">Security</a>. Si esa opción no está disponible, abre un issue sin datos sensibles pidiendo un canal privado.</p>
+      <p>Este es un proyecto personal sin programa de recompensas. Se agradece el aviso y se intentará responder lo antes posible.</p>
+
+      <h2>Versiones compatibles</h2>
+      <p>Solo se mantiene la última versión publicada. La app requiere Android 8.0 o posterior. Las versiones anteriores pueden contener fallos corregidos y no reciben parches.</p>
+
+      <h2>Qué no cubre esta página</h2>
+      <p>La verificación del APK no protege frente a un teléfono comprometido, una copia modificada del sistema o un ataque que altere los comandos que usas. Descarga desde el canal oficial, mantén Android actualizado y no instales archivos de origen desconocido.</p>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="site-foot__top">
+        <a class="wordmark site-foot__mark" href="./" aria-label="Realtime Translate, inicio">Realtime Translate</a>
+        <nav aria-label="Legal y proyecto">
+          <a href="privacidad.html">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="aviso-legal.html">Aviso legal</a>
+          <a href="seguridad.html" aria-current="page">Seguridad</a>
+          <a href="licencias.html">Licencias</a>
+          <a href="https://github.com/Pausiar/realtime-translate">GitHub</a>
+          <a href="https://github.com/Pausiar/realtime-translate/releases">Versiones</a>
+        </nav>
+      </div>
+      <div class="site-foot__fine">
+        <p>Proyecto personal de Pau, MIT.</p>
+        <p>Capturas: emulador Android 14, versión 1.1.0.</p>
+        <p>Tipografías: SIL Open Font License.</p>
+        <p>© 2026 Pau. Sin cookies ni analítica.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

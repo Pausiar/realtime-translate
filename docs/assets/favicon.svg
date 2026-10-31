@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Realtime Translate">
+  <rect width="64" height="64" rx="12" fill="#16341f"/>
+  <g stroke="#f4ecd8" stroke-width="4" stroke-linecap="round">
+    <path d="M17 28v8"/>
+    <path d="M25 22v20"/>
+    <path d="M33 25v14"/>
+    <path d="M41 28v8"/>
+    <path d="M49 30v4"/>
+  </g>
+</svg>

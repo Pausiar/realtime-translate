@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="garden_paper">#F7F1DF</color>
+    <color name="garden_ink">#072311</color>
+    <color name="garden_accent">#1F6A19</color>
+</resources>
